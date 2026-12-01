@@ -16,3 +16,4 @@
 - Use the shared site navigation/footer and design-system controls on the instaKonnect product route; this preserves sitewide branding and consent behavior.
 - Keep the interactive instaKonnect walkthrough separate from live vehicle connections; marketing previews must never initiate calls or collect contact details remotely.
 - Serve app images from `public/` with plain root paths instead of CDN asset pointers; pointer URLs break outside the Lovable preview.
+- instaKonnect uses two pages: consumer hub /instakonnect and B2B /instakonnect/business; legacy vertical URLs stay as 301 redirects so old links never break.

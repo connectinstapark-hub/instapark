@@ -26,6 +26,7 @@ import { Route as TermsAndConditionsRouteImport } from './routes/terms-and-condi
 import { Route as ValetManagementSoftwareRouteImport } from './routes/valet-management-software'
 import { Route as BlogIndexRouteImport } from './routes/blog.index'
 import { Route as BlogSlugRouteImport } from './routes/blog.$slug'
+import { Route as InstakonnectBusinessRouteImport } from './routes/instakonnect_.business'
 import { Route as InstakonnectEvMobilityRouteImport } from './routes/instakonnect_.ev-mobility'
 import { Route as InstakonnectPersonalRouteImport } from './routes/instakonnect_.personal'
 import { Route as InstakonnectSocietiesRouteImport } from './routes/instakonnect_.societies'
@@ -116,6 +117,11 @@ const BlogSlugRoute = BlogSlugRouteImport.update({
   path: '/blog/$slug',
   getParentRoute: () => rootRouteImport,
 } as any)
+const InstakonnectBusinessRoute = InstakonnectBusinessRouteImport.update({
+  id: '/instakonnect_/business',
+  path: '/instakonnect/business',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const InstakonnectEvMobilityRoute = InstakonnectEvMobilityRouteImport.update({
   id: '/instakonnect_/ev-mobility',
   path: '/instakonnect/ev-mobility',
@@ -154,6 +160,7 @@ export interface FileRoutesByFullPath {
   '/terms-and-conditions': typeof TermsAndConditionsRoute
   '/valet-management-software': typeof ValetManagementSoftwareRoute
   '/blog/$slug': typeof BlogSlugRoute
+  '/instakonnect/business': typeof InstakonnectBusinessRoute
   '/instakonnect/ev-mobility': typeof InstakonnectEvMobilityRoute
   '/instakonnect/personal': typeof InstakonnectPersonalRoute
   '/instakonnect/societies': typeof InstakonnectSocietiesRoute
@@ -177,6 +184,7 @@ export interface FileRoutesByTo {
   '/terms-and-conditions': typeof TermsAndConditionsRoute
   '/valet-management-software': typeof ValetManagementSoftwareRoute
   '/blog/$slug': typeof BlogSlugRoute
+  '/instakonnect/business': typeof InstakonnectBusinessRoute
   '/instakonnect/ev-mobility': typeof InstakonnectEvMobilityRoute
   '/instakonnect/personal': typeof InstakonnectPersonalRoute
   '/instakonnect/societies': typeof InstakonnectSocietiesRoute
@@ -201,6 +209,7 @@ export interface FileRoutesById {
   '/terms-and-conditions': typeof TermsAndConditionsRoute
   '/valet-management-software': typeof ValetManagementSoftwareRoute
   '/blog/$slug': typeof BlogSlugRoute
+  '/instakonnect_/business': typeof InstakonnectBusinessRoute
   '/instakonnect_/ev-mobility': typeof InstakonnectEvMobilityRoute
   '/instakonnect_/personal': typeof InstakonnectPersonalRoute
   '/instakonnect_/societies': typeof InstakonnectSocietiesRoute
@@ -226,6 +235,7 @@ export interface FileRouteTypes {
     | '/terms-and-conditions'
     | '/valet-management-software'
     | '/blog/$slug'
+    | '/instakonnect/business'
     | '/instakonnect/ev-mobility'
     | '/instakonnect/personal'
     | '/instakonnect/societies'
@@ -249,6 +259,7 @@ export interface FileRouteTypes {
     | '/terms-and-conditions'
     | '/valet-management-software'
     | '/blog/$slug'
+    | '/instakonnect/business'
     | '/instakonnect/ev-mobility'
     | '/instakonnect/personal'
     | '/instakonnect/societies'
@@ -272,6 +283,7 @@ export interface FileRouteTypes {
     | '/terms-and-conditions'
     | '/valet-management-software'
     | '/blog/$slug'
+    | '/instakonnect_/business'
     | '/instakonnect_/ev-mobility'
     | '/instakonnect_/personal'
     | '/instakonnect_/societies'
@@ -296,6 +308,7 @@ export interface RootRouteChildren {
   TermsAndConditionsRoute: typeof TermsAndConditionsRoute
   ValetManagementSoftwareRoute: typeof ValetManagementSoftwareRoute
   BlogSlugRoute: typeof BlogSlugRoute
+  InstakonnectBusinessRoute: typeof InstakonnectBusinessRoute
   InstakonnectEvMobilityRoute: typeof InstakonnectEvMobilityRoute
   InstakonnectPersonalRoute: typeof InstakonnectPersonalRoute
   InstakonnectSocietiesRoute: typeof InstakonnectSocietiesRoute
@@ -424,6 +437,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof BlogSlugRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/instakonnect_/business': {
+      id: '/instakonnect_/business'
+      path: '/instakonnect/business'
+      fullPath: '/instakonnect/business'
+      preLoaderRoute: typeof InstakonnectBusinessRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/instakonnect_/ev-mobility': {
       id: '/instakonnect_/ev-mobility'
       path: '/instakonnect/ev-mobility'
@@ -472,6 +492,7 @@ const rootRouteChildren: RootRouteChildren = {
   TermsAndConditionsRoute: TermsAndConditionsRoute,
   ValetManagementSoftwareRoute: ValetManagementSoftwareRoute,
   BlogSlugRoute: BlogSlugRoute,
+  InstakonnectBusinessRoute: InstakonnectBusinessRoute,
   InstakonnectEvMobilityRoute: InstakonnectEvMobilityRoute,
   InstakonnectPersonalRoute: InstakonnectPersonalRoute,
   InstakonnectSocietiesRoute: InstakonnectSocietiesRoute,

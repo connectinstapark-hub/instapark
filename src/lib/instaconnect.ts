@@ -1,7 +1,7 @@
 export type RequestKind = "individual" | "bulk";
 export type ConnectRequest = { name: string; organization: string; phone: string; city: string; pack: string; quantity: string };
-export const CONNECT_PACKS = ["Single car windshield decal", "Bike / helmet mini decal", "Family & Mobility Pack (car + bike/helmet + luggage/keychain tags)"];
-export const EMPTY_REQUEST: ConnectRequest = { name: "", organization: "", phone: "", city: "", pack: CONNECT_PACKS[2] ?? "", quantity: "1" };
+export const CONNECT_PACKS = ["Solo Car / Bike Decal Pack", "Family Mobility & Travel Bundle (2 car decals + 2 bike/helmet tags + 2 luggage/pet tags)", "VIP Luxury Leather & Metal Key Fob Cover"];
+export const EMPTY_REQUEST: ConnectRequest = { name: "", organization: "", phone: "", city: "", pack: CONNECT_PACKS[0] ?? "", quantity: "1" };
 export type ConnectErrors = Partial<Record<keyof ConnectRequest, string>>;
 
 export function validateConnectRequest(values: ConnectRequest, kind: RequestKind): ConnectErrors {
@@ -32,12 +32,13 @@ export const CONNECT_FAQS = [
   { q: "Can I turn off notifications when my car is parked at home?", a: "Yes! Use the one-tap Do Not Disturb or Valet Mode toggle in your tag dashboard anytime." },
 ];
 
-export type LeadField = { key: string; label: string; type: "text" | "tel" | "number" | "email"; autoComplete: string };
+export type LeadField = { key: string; label: string; type: "text" | "tel" | "number" | "email" | "select"; autoComplete: string; options?: readonly string[] };
 export function validateLead(fields: readonly LeadField[], values: Record<string, string>): Record<string, string> {
   const errors: Record<string, string> = {};
   for (const f of fields) {
     const v = (values[f.key] ?? "").trim();
-    if (!v) { errors[f.key] = `Please enter ${f.label.toLowerCase()}.`; continue; }
+    if (!v) { errors[f.key] = `Please ${f.type === "select" ? "choose" : "enter"} ${f.label.toLowerCase()}.`; continue; }
+    if (f.type === "select" && f.options && !f.options.includes(v)) errors[f.key] = `Please choose ${f.label.toLowerCase()}.`;
     if (f.type === "tel" && !/^\+?[1-9]\d{7,14}$/.test(v.replace(/[\s().-]/g, ""))) errors[f.key] = "Please enter a valid phone number, including country code.";
     if (f.type === "number" && (!/^\d+$/.test(v) || Number(v) < 1)) errors[f.key] = "Please enter a whole number greater than zero.";
   }

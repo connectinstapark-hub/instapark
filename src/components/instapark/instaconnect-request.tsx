@@ -6,12 +6,12 @@ import { Input } from "@/components/ui/input";
 import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { CONNECT_PACKS, EMPTY_REQUEST, connectRequestEmail, validateConnectRequest, type ConnectRequest, type ConnectErrors, type RequestKind } from "@/lib/instaconnect";
 
-export function InstaConnectRequest({ kind, onClose }: { kind: RequestKind | null; onClose: () => void }) {
+export function InstaConnectRequest({ kind, pack, onClose }: { kind: RequestKind | null; pack?: string | undefined; onClose: () => void }) {
   const [tab, setTab] = useState<RequestKind>("individual");
   const [values, setValues] = useState<ConnectRequest>(EMPTY_REQUEST);
   const [errors, setErrors] = useState<ConnectErrors>({});
   const [draft, setDraft] = useState<string | null>(null);
-  useEffect(() => { if (kind) setTab(kind); }, [kind]);
+  useEffect(() => { if (kind) setTab(kind); if (kind && pack) setValues((v) => ({ ...v, pack })); }, [kind, pack]);
   const bulk = tab === "bulk";
   function update(key: keyof ConnectRequest, value: string) {
     setValues((previous) => ({ ...previous, [key]: value }));

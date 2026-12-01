@@ -2,6 +2,7 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://www.instapark.app/</loc></url>
   <url><loc>https://park-instantly-lovely.lovable.app/instakonnect</loc></url>
+  <url><loc>https://www.instapark.app/instakonnect/business</loc></url>
   <url><loc>https://www.instapark.app/valet-management-software</loc></url>
   <url><loc>https://www.instapark.app/qr-key-management</loc></url>
   <url><loc>https://www.instapark.app/hotel-valet-software</loc></url>
@@ -18,8 +19,4 @@
   <url><loc>https://www.instapark.app/privacy-policy</loc></url>
   <url><loc>https://www.instapark.app/terms-and-conditions</loc></url>
   <url><loc>https://www.instapark.app/disclaimer</loc></url>
-  <url><loc>https://www.instapark.app/instakonnect/societies</loc></url>
-  <url><loc>https://www.instapark.app/instakonnect/ev-mobility</loc></url>
-  <url><loc>https://www.instapark.app/instakonnect/personal</loc></url>
-  <url><loc>https://www.instapark.app/instakonnect/valet-events</loc></url>
 </urlset>

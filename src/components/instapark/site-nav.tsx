@@ -6,11 +6,8 @@ import { Logo } from "./logo";
 import { cn } from "@/lib/utils";
 
 const konnect = [
-  { label: "Overview", to: "/instakonnect" },
-  { label: "Residential Societies & Offices", to: "/instakonnect/societies" },
-  { label: "Vehicles & EV Mobility", to: "/instakonnect/ev-mobility" },
-  { label: "Personal Belongings & Family", to: "/instakonnect/personal" },
-  { label: "Valet & Events Synergy", to: "/instakonnect/valet-events" },
+  { label: "For Vehicles & Personal", to: "/instakonnect" },
+  { label: "For Societies & Business", to: "/instakonnect/business" },
 ] as const;
 
 const links = [
