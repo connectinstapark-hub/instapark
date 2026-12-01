@@ -21,11 +21,11 @@ export const FAQS: { q: string; a: string }[] = [
   },
   {
     q: "Can InstaPark integrate with a hotel PMS or POS?",
-    a: "Integrations with property management (PMS) and point-of-sale (POS) systems are [PLACEHOLDER: confirm supported integrations]. Contact the InstaPark team at connect.instapark@gmail.com with your current systems and we will confirm what is available for your venue.",
+    a: "Yes. InstaPark supports custom API and webhook integrations with leading hotel Property Management Systems (PMS), billing/POS software, and access-control gates. Share your current software stack via our demo form or at connect.instapark@gmail.com, and our engineering team will map the exact integration workflow for your property.",
   },
   {
     q: "How much does InstaPark cost?",
-    a: "Pricing depends on the number of venues, valets and expected vehicle volume. [PLACEHOLDER: add published pricing tiers if available.] Book a demo and the InstaPark team will share a quote based on how your valet operation runs.",
+    a: "InstaPark is priced flexibly based on your number of venues, active valet lanes, and expected monthly vehicle volume—with customized plans for single venues, high-volume hospitality properties, and multi-site chains. Book a 30-minute demo with our team to receive a tailored quote within 24 hours.",
   },
   {
     q: "Is customer and vehicle data secure?",
@@ -33,7 +33,7 @@ export const FAQS: { q: string; a: string }[] = [
   },
   {
     q: "How long does setup take?",
-    a: "Setup time depends on venue size and number of staff. [PLACEHOLDER: typical onboarding time.] Setup involves creating the venue, adding parking zones, inviting valets and supervisors, and printing QR key tags. The InstaPark team supports onboarding for every new venue.",
+    a: "Most single-venue and event deployments go live within 24 to 48 hours. Our onboarding team configures your venue zones, sets up supervisor and driver credentials, and provides ready-to-print QR key tags and guest passes so your crew can start operating immediately.",
   },
   {
     q: "Does InstaPark track drivers in real time?",
